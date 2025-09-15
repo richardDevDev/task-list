@@ -7,7 +7,7 @@ import { TaskService } from './services/task.service';
 import { Task } from './models/task.model';
 
 // Componentes hijos
-import { TaskFormComponent } from './components/task-form.component';
+import { TaskFormComponent } from './components/task-form-component/task-form.component';
 import { TaskListComponent } from './components/task-list-component/task-list.component';
 
 @Component({
