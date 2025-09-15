@@ -1,0 +1,31 @@
+<mat-card class="task-list">
+      <div class="header">
+        <h2 class="title">Mis tareas</h2>
+        <div class="chips">
+          <mat-chip-set>
+            <mat-chip>Totales: {{ tasks?.length || 0 }}</mat-chip>
+            <mat-chip color="primary" selected>Pendientes: {{ pendingCount() }}</mat-chip>
+            <mat-chip color="accent" selected>Hechas: {{ doneCount() }}</mat-chip>
+          </mat-chip-set>
+        </div>
+      </div>
+
+      <div *ngIf="(tasks?.length || 0) === 0" class="empty">
+        No hay tareas todavía. ¡Agrega la primera!
+      </div>
+
+      <div class="items" *ngIf="(tasks?.length || 0) > 0">
+        <app-task-item class="item"
+          *ngFor="let t of tasks; trackBy: trackById"
+          [task]="t"
+          (toggle)="toggleTask.emit($event)"
+          (remove)="deleteTask.emit($event)"
+        />
+      </div>
+
+      <div class="footer" *ngIf="doneCount() > 0">
+        <button mat-stroked-button color="primary" (click)="clearCompleted.emit()">
+          Limpiar completadas
+        </button>
+      </div>
+    </mat-card>
